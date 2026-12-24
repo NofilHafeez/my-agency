@@ -155,8 +155,12 @@ footer a.logo{padding:0}
  .c3>:nth-child(3){grid-column:1/-1;border-right:0}
 }
 
+.tile-name,.thumb-meta,#lb-title{display:none}
+.tile-name,.tile-no,.thumb-meta,#lb-title{display:none}
+
 /* phone */
 @media(max-width:700px){
+
  .logo-gallery{--h:120px}
  .poster-gallery{grid-template-columns:repeat(2,1fr)}
  .c2,.c3,.head,.about-grid,.contact-grid,.sites,.thumbs{grid-template-columns:1fr}

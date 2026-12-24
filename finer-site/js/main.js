@@ -26,7 +26,7 @@ document.querySelectorAll(".fine").forEach((c,n)=>{
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add("js");
-
+$$(".image-trigger img,.website-preview img").forEach(i=>{i.loading="eager";i.decoding="sync"});
 // ---- scroll reveal -------------------------------------------------------
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}}),{threshold:.08});
 $$(".up,.section-title,.site,.logo-item,.poster-item,.thumb-card").forEach(el=>{
