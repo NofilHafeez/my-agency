@@ -1,6 +1,6 @@
 /* FINER — site scripts (no libraries needed) */
 // fine-line sculpture: thin rings that twist, and lean toward the pointer
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm=matchMedia("(prefers-reduced-motion: reduce), (max-width: 700px)").matches;
 document.querySelectorAll(".fine").forEach((c,n)=>{
  const g=c.getContext("2d");let mx=0,my=0,x=0,y=0;
  c.onpointermove=e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5};
@@ -15,7 +15,7 @@ document.querySelectorAll(".fine").forEach((c,n)=>{
   if(n===1){ // services: ripple lines that lift around the pointer
    for(let i=0;i<26;i++){g.beginPath();for(let px=40;px<=640;px+=10){const y0=90+i*20,d=(px-340-x*680)**2+(y0-340-y*680)**2,yy=y0+Math.sin(px*.012+t*1.6+i*.35)*18-Math.exp(-d/9000)*60;px===40?g.moveTo(px,yy):g.lineTo(px,yy)}g.stroke()}
   }else if(n===2){ // contacts: threads with dots that bend toward the pointer
-   g.fillStyle="#173b32";for(let i=0;i<72;i++){const a=i/72*6.283+t*.15,r=210+Math.sin(t*2+i*.5)*60,ex=340+Math.cos(a)*r+x*90,ey=340+Math.sin(a)*r+y*90;g.beginPath();g.moveTo(340,340);g.quadraticCurveTo(340+Math.cos(a+.8)*r*.5+x*300,340+Math.sin(a+.8)*r*.5+y*300,ex,ey);g.stroke();g.beginPath();g.arc(ex,ey,5,0,7);g.fill()}
+   g.fillStyle="#d4eee7";for(let i=0;i<72;i++){const a=i/72*6.283+t*.15,r=210+Math.sin(t*2+i*.5)*60,ex=340+Math.cos(a)*r+x*90,ey=340+Math.sin(a)*r+y*90;g.beginPath();g.moveTo(340,340);g.quadraticCurveTo(340+Math.cos(a+.8)*r*.5+x*300,340+Math.sin(a+.8)*r*.5+y*300,ex,ey);g.stroke();g.beginPath();g.arc(ex,ey,5,0,7);g.fill()}
   }else for(let i=0;i<28;i++){const k=i/28;g.beginPath();
    g.ellipse(340+x*260*k+Math.sin(t+k*5)*26,340+y*260*k+Math.cos(t*.8+k*4)*26,40+k*260,(40+k*260)*(.3+.65*Math.abs(Math.sin(t*.5+k*3))),t*.3+k*3.6,0,7);
    g.globalAlpha=.25+.6*(1-k);g.stroke()}
@@ -26,7 +26,7 @@ document.querySelectorAll(".fine").forEach((c,n)=>{
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add("js");
-$$(".image-trigger img,.website-preview img").forEach(i=>{i.loading="eager";i.decoding="sync"});
+
 // ---- scroll reveal -------------------------------------------------------
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}}),{threshold:.08});
 $$(".up,.section-title,.site,.logo-item,.poster-item,.thumb-card").forEach(el=>{
