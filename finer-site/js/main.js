@@ -86,7 +86,7 @@ lb.addEventListener("close",()=>lbi.removeAttribute("src"));
  const update=()=>{busy=false;panels.forEach((p,i)=>{const nx=panels[i+1];if(!nx)return;
   const top=parseFloat(getComputedStyle(p).top)||0,t=Math.min(1,Math.max(0,1-(nx.getBoundingClientRect().top-top)/p.offsetHeight));
   p.style.transform=`scale(${1-t*.05})`;p.style.setProperty("--dim",(t*.35).toFixed(3))})};
- if(!calm){new IntersectionObserver(([e])=>{on=e.isIntersecting}).observe(box);
+  if(!calm&&box){new IntersectionObserver(([e])=>{on=e.isIntersecting}).observe(box);
   addEventListener("scroll",()=>{if(on&&!busy){busy=true;requestAnimationFrame(update)}},{passive:true})}}
 
 // ---- thumbnails: gentle 3D tilt that follows the pointer -----------------
