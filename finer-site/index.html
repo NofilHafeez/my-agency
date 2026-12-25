@@ -1,416 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FINER — Web & Design Studio</title>
-  <meta name="description" content="FINER is a creative studio specializing in web development, logo design, poster design and thumbnails.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINER — Web & Design Studio</title>
+<meta name="description" content="FINER is a creative studio for websites, logos, posters and thumbnails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Instrument+Sans:wght@400;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// keep the page hidden until the heading fonts are ready (2.5s at most)
+(function(){
+  var root=document.documentElement, show=function(){root.classList.remove("loading")};
+  if(!document.fonts) return;
+  root.classList.add("loading");
+  setTimeout(show,2500);
+  Promise.all([document.fonts.load('1em Anton'),document.fonts.load('1em "Dela Gothic One"')]).then(show,show);
+})();
+</script>
 </head>
 <body>
-
-  <!-- HEADER -->
-  <header class="row head">
-    <a class="logo" href="#top">FINER</a>
-    <h1>Welcome to web studio FINER</h1>
-  </header>
-
-  <main id="top">
-
-    <!-- HERO & ABOUT -->
-    <section class="hero">
-      <div class="art glow">
-        <canvas class="fine" width="440" height="440" aria-hidden="true"></canvas>
-      </div>
-
-      <div class="hero-content">
-        <nav class="nav">
-          <a href="#about">about us <span>↗</span></a>
-          <a href="#services">services <span>↗</span></a>
-          <a href="#projects">projects <span>↗</span></a>
-          <a href="#contacts">contacts <span>↗</span></a>
-        </nav>
-
-        <div class="about-grid" id="about">
-          <div class="up">
-            <h3>Who we are</h3>
-            <p>FINER is a creative web and design studio. We build websites, web applications and visual identities for businesses and individuals.</p>
-          </div>
-
-          <div class="star-container glow">
-            <div class="star spin" aria-hidden="true"></div>
-          </div>
-
-          <div class="up">
-            <h3>Our approach</h3>
-            <p>From development to graphic design, we create original, clean and purposeful work based on each client's requirements.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW WE WORK -->
-    <section class="row c3">
-      <div class="up">
-        <h3>How we work</h3>
-        <p>We agree on the requirements, deliverables, price and timeline before starting.</p>
-      </div>
-
-      <div class="up glow">
-        <h3>Design & development</h3>
-        <p>We share design previews and development progress throughout the project.</p>
-      </div>
-
-      <div class="up">
-        <h3>Final delivery</h3>
-        <p>We deliver the final website or design files according to the agreed requirements.</p>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <div class="section-title" id="services">
-      <span class="section-number">01</span>
-      <h2>services</h2>
-    </div>
-
-    <section class="row c3">
-      <div class="up glow">
-        <h3>Websites</h3>
-        <p>Fast, responsive business websites and landing pages with modern interfaces.</p>
-        <a class="more" href="#contacts">Let's talk →</a>
-      </div>
-
-      <div class="art">
-        <canvas class="fine" width="440" height="440" aria-hidden="true"></canvas>
-      </div>
-
-      <div class="up">
-        <h3>Web apps</h3>
-        <p>Dashboards, registration systems, interactive tools and API-powered applications.</p>
-        <a class="more" href="#contacts">Let's talk →</a>
-      </div>
-    </section>
-
-    <section class="row c2">
-      <div class="up">
-        <h3>Logo design</h3>
-        <p>Original and versatile logos that reflect your brand's identity and purpose.</p>
-        <a class="more" href="#logos">View designs →</a>
-      </div>
-
-      <div class="up glow">
-        <h3>Poster design</h3>
-        <p>Creative promotional posters with strong typography, balanced layouts and custom visuals.</p>
-        <a class="more" href="#posters">View designs →</a>
-      </div>
-    </section>
-
-    <section class="row c3">
-      <div class="up">
-        <h3>Thumbnails</h3>
-        <p>Eye-catching, high-contrast thumbnails designed to get more clicks.</p>
-        <a class="more" href="#thumbnails">View designs →</a>
-      </div>
-
-      <div class="up glow">
-        <h3>Graphic design</h3>
-        <p>Business cards and social media designs tailored to your requirements.</p>
-        <a class="more" href="#contacts">Let's talk →</a>
-      </div>
-
-      <div class="up">
-        <h3>Start a project</h3>
-        <p>Tell us what you need and we will reply with a clear plan and price.</p>
-        <a class="more" href="#contacts">Let's talk →</a>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <div class="section-title" id="projects">
-      <span class="section-number">02</span>
-      <h2>projects</h2>
-    </div>
-
-    <!-- 2.1 WEBSITES -->
-    <div class="section-title sub">
-      <span class="section-number">2.1</span>
-      <h2>websites</h2>
-    </div>
-
-    <section class="sites">
-      <article class="site">
-        <a class="website-preview"
-           href="https://pro-genesis.vercel.app/home"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <div class="browser-bar">
-            <div class="browser-dots">
-              <i></i><i></i><i></i>
-            </div>
-            <span>pro-genesis.vercel.app</span>
-          </div>
-
-          <img src="images/websites/progenesis.jpg"
-               alt="ProGenesis 2027 website preview"
-               loading="lazy">
-        </a>
-
-        <div class="project-info">
-          <h3>ProGenesis '27</h3>
-          <a href="https://pro-genesis.vercel.app/home"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Open ProGenesis website">↗</a>
-        </div>
-
-        <p class="project-description">Hackathon website with live countdown, event information and registration system.</p>
-      </article>
-    </section>
-
-    <!-- 2.2 LOGOS -->
-    <div class="section-title sub" id="logos">
-      <span class="section-number">2.2</span>
-      <h2>logo designs</h2>
-    </div>
-
-    <section class="logo-gallery" data-gallery="logos">
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 01">
-          <img src="images/logos/LOGOS-01.webp" alt="Logo design 01" loading="lazy">
-        </button>
-        <span class="tile-no">01</span><span class="tile-name">Logo design 01</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 02">
-          <img src="images/logos/LOGOS-02.webp" alt="Logo design 02" loading="lazy">
-        </button>
-        <span class="tile-no">02</span><span class="tile-name">Logo design 02</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 03">
-          <img src="images/logos/LOGOS-03.webp" alt="Logo design 03" loading="lazy">
-        </button>
-        <span class="tile-no">03</span><span class="tile-name">Logo design 03</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 04">
-          <img src="images/logos/LOGOS-04.webp" alt="Logo design 04" loading="lazy">
-        </button>
-        <span class="tile-no">04</span><span class="tile-name">Logo design 04</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 05">
-          <img src="images/logos/LOGOS-05.webp" alt="Logo design 05" loading="lazy">
-        </button>
-        <span class="tile-no">05</span><span class="tile-name">Logo design 05</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 06">
-          <img src="images/logos/LOGOS-06.webp" alt="Logo design 06" loading="lazy">
-        </button>
-        <span class="tile-no">06</span><span class="tile-name">Logo design 06</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 07">
-          <img src="images/logos/LOGOS-07.webp" alt="Logo design 07" loading="lazy">
-        </button>
-        <span class="tile-no">07</span><span class="tile-name">Logo design 07</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 08">
-          <img src="images/logos/LOGOS-08.webp" alt="Logo design 08" loading="lazy">
-        </button>
-        <span class="tile-no">08</span><span class="tile-name">Logo design 08</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 10">
-          <img src="images/logos/LOGOS-11.webp" alt="Logo design 10" loading="lazy">
-        </button>
-        <span class="tile-no">10</span><span class="tile-name">Logo design 10</span>
-      </article>
-
-      <article class="logo-item">
-        <button class="image-trigger logo-preview" type="button" aria-label="Enlarge logo design 11">
-          <img src="images/logos/LOGOS-13.webp" alt="Logo design 11" loading="lazy">
-        </button>
-        <span class="tile-no">11</span><span class="tile-name">Logo design 11</span>
-      </article>
-
-    </section>
-
-    <!-- 2.3 POSTERS -->
-    <div class="section-title sub" id="posters">
-      <span class="section-number">2.3</span>
-      <h2>poster designs</h2>
-    </div>
-
-    <section class="poster-gallery" data-gallery="posters">
-
-      <article class="poster-item feature">
-        <button class="image-trigger poster-preview" type="button" aria-label="Enlarge poster design 01">
-          <img src="images/posters/cr7.webp" alt="Poster design 01" loading="lazy">
-        </button>
-        <span class="tile-no">01</span><span class="tile-name">Poster design 01</span>
-      </article>
-
-      <article class="poster-item">
-        <button class="image-trigger poster-preview" type="button" aria-label="Enlarge poster design 02">
-          <img src="images/posters/eyes.webp" alt="Poster design 02" loading="lazy">
-        </button>
-        <span class="tile-no">02</span><span class="tile-name">Poster design 02</span>
-      </article>
-
-      <article class="poster-item">
-        <button class="image-trigger poster-preview" type="button" aria-label="Enlarge poster design 03">
-          <img src="images/posters/kobe.webp" alt="Poster design 03" loading="lazy">
-        </button>
-        <span class="tile-no">03</span><span class="tile-name">Poster design 03</span>
-      </article>
-
-      <article class="poster-item">
-        <button class="image-trigger poster-preview" type="button" aria-label="Enlarge poster design 04">
-          <img src="images/posters/baber.webp" alt="Poster design 04" loading="lazy">
-        </button>
-        <span class="tile-no">04</span><span class="tile-name">Poster design 04</span>
-      </article>
-
-      <article class="poster-item">
-        <button class="image-trigger poster-preview" type="button" aria-label="Enlarge poster design 05">
-          <img src="images/posters/car.webp" alt="Poster design 05" loading="lazy">
-        </button>
-        <span class="tile-no">05</span><span class="tile-name">Poster design 05</span>
-      </article>
-
-    </section>
-
-    <!-- 2.4 THUMBNAILS -->
-    <div class="section-title sub" id="thumbnails">
-      <span class="section-number">2.4</span>
-      <h2>thumbnails</h2>
-    </div>
-
-    <section class="thumbs" data-gallery="thumbnails">
-
-      <article class="thumb-card">
-        <button class="image-trigger" type="button" aria-label="Enlarge thumbnail 01">
-          <img src="images/thumbnails/Thumbnail - 5.webp" alt="Thumbnail design 01" loading="lazy">
-        </button>
-        <div class="thumb-meta">
-          <div><h3>Thumbnail design 01</h3></div>
-        </div>
-      </article>
-
-      <article class="thumb-card">
-        <button class="image-trigger" type="button" aria-label="Enlarge thumbnail 02">
-          <img src="images/thumbnails/Thumbnail - 6.webp" alt="Thumbnail design 02" loading="lazy">
-        </button>
-        <div class="thumb-meta">
-          <div><h3>Thumbnail design 02</h3></div>
-        </div>
-      </article>
-
-      <article class="thumb-card">
-        <button class="image-trigger" type="button" aria-label="Enlarge thumbnail 03">
-          <img src="images/thumbnails/Thumbnail - 7.webp" alt="Thumbnail design 03" loading="lazy">
-        </button>
-        <div class="thumb-meta">
-          <div><h3>Thumbnail design 03</h3></div>
-        </div>
-      </article>
-
-      <article class="thumb-card">
-        <button class="image-trigger" type="button" aria-label="Enlarge thumbnail 04">
-          <img src="images/thumbnails/Thumbnail - Mcqs.webp" alt="Thumbnail design 04" loading="lazy">
-        </button>
-        <div class="thumb-meta">
-          <div><h3>Thumbnail design 04</h3></div>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- CONTACT -->
-    <div class="section-title" id="contacts">
-      <span class="section-number">03</span>
-      <h2>contacts</h2>
-    </div>
-
-    <section class="row contact-grid">
-      <div class="up glow">
-        <h3>We listen</h3>
-        <p>Have a website or design project in mind? Tell us about your requirements.</p>
-        <div class="orb">
-          <canvas class="fine" width="440" height="440" aria-hidden="true"></canvas>
-        </div>
-      </div>
-
-      <div class="up">
-        <h3>Let's talk</h3>
-
-        <form id="form">
-          <label for="name">Name</label>
-          <input id="name" name="name" placeholder="Your name" required>
-
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="Your email" required>
-
-          <label for="message">Project details</label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell us about your project" required></textarea>
-
-          <button class="submit-btn" type="submit">Submit ↗</button>
-          <p id="note" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="row c3">
-    <div class="footer-brand">
-      <a class="logo" href="#top">FINER</a>
-      <p>Web & Design Studio</p>
-    </div>
-
+<header class="bar">
+  <a class="logo" href="#top">FINER</a>
+  <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="word" aria-hidden="true"><span>F</span><span>I</span><span>N</span><span>E</span><span>R</span></p>
+  <div class="fan">
+    <img src="images/posters/eyes.webp" alt="Poster by FINER">
+    <img src="images/posters/cr7.webp" alt="Poster by FINER">
+    <img src="images/posters/kobe.webp" alt="Poster by FINER">
+  </div>
+  <div class="intro">
+    <h1>Design that refuses to blend in.</h1>
+    <div><p>Websites, web apps, logos, posters and thumbnails for businesses and individuals.</p>
+    <a class="btn" href="#contact">Start a project</a> <a class="btn ghost" href="#work">See the work</a></div>
+  </div>
+</section>
+
+<section class="wrap" id="services">
+  <h2>What we do</h2>
+  <div class="services">
+    <a href="#work"><h3>Websites</h3><p>Fast business websites and landing pages that work on every screen.</p><b aria-hidden="true">↗</b></a>
+    <a href="#contact"><h3>Web apps</h3><p>Dashboards, registration systems and API-powered tools.</p><b aria-hidden="true">↗</b></a>
+    <a href="#logos"><h3>Logo design</h3><p>Original, versatile marks built around your brand.</p><b aria-hidden="true">↗</b></a>
+    <a href="#posters"><h3>Posters</h3><p>Promotional posters with strong type and custom visuals.</p><b aria-hidden="true">↗</b></a>
+    <a href="#thumbnails"><h3>Thumbnails</h3><p>High-contrast thumbnails made to get clicks.</p><b aria-hidden="true">↗</b></a>
+    <a href="#contact"><h3>Graphic design</h3><p>Business cards and social media designs.</p><b aria-hidden="true">↗</b></a>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <ol>
+      <li><h3>Agree</h3><p>We settle requirements, deliverables, price and timeline.</p></li>
+      <li><h3>Build</h3><p>We share design previews and progress as we go.</p></li>
+      <li><h3>Deliver</h3><p>You get the final website or design files.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <h2>Selected work</h2>
+
+  <div class="projects">
+    <a class="project" href="https://pro-genesis.vercel.app/home" target="_blank" rel="noopener">
+      <span class="url">pro-genesis.vercel.app</span>
+      <img src="images/websites/progenesis.jpg" alt="ProGenesis ’27 website" loading="lazy">
+      <div><h3>ProGenesis ’27</h3><p>Hackathon website with live countdown, event information and registration.</p><b>Visit website ↗</b></div>
+    </a>
+    <!-- second project: change the link, address, image, name and text -->
+    <a class="project" href="#" target="_blank" rel="noopener">
+      <span class="url">your-second-site.com</span>
+      <img src="images/websites/project2.jpg" alt="Project two website" loading="lazy">
+      <div><h3>Project two</h3><p>A short line about what this website does.</p><b>Visit website ↗</b></div>
+    </a>
+  </div>
+
+  <h3 class="group" id="posters">Posters</h3>
+  <div class="posters gallery">
+    <button><img src="images/posters/cr7.webp" alt="Poster 1" loading="lazy"></button>
+    <button><img src="images/posters/eyes.webp" alt="Poster 2" loading="lazy"></button>
+    <button><img src="images/posters/kobe.webp" alt="Poster 3" loading="lazy"></button>
+    <button><img src="images/posters/baber.webp" alt="Poster 4" loading="lazy"></button>
+    <button><img src="images/posters/car.webp" alt="Poster 5" loading="lazy"></button>
+  </div>
+
+  <h3 class="group" id="logos">Logos</h3>
+  <div class="logos gallery">
+    <button><img src="images/logos/LOGOS-01.webp" alt="Logo 1" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-02.webp" alt="Logo 2" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-03.webp" alt="Logo 3" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-04.webp" alt="Logo 4" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-05.webp" alt="Logo 5" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-06.webp" alt="Logo 6" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-07.webp" alt="Logo 7" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-08.webp" alt="Logo 8" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-11.webp" alt="Logo 9" loading="lazy"></button>
+    <button><img src="images/logos/LOGOS-13.webp" alt="Logo 10" loading="lazy"></button>
+  </div>
+
+  <h3 class="group" id="thumbnails">Thumbnails</h3>
+  <div class="thumbs gallery">
+    <button><img src="images/thumbnails/Thumbnail - 5.webp" alt="Thumbnail 1" loading="lazy"></button>
+    <button><img src="images/thumbnails/Thumbnail - 6.webp" alt="Thumbnail 2" loading="lazy"></button>
+    <button><img src="images/thumbnails/Thumbnail - 7.webp" alt="Thumbnail 3" loading="lazy"></button>
+    <button><img src="images/thumbnails/Thumbnail - Mcqs.webp" alt="Thumbnail 4" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
     <div>
-      <h3>projects ↗</h3>
-      <a href="#projects">Websites</a>
-      <a href="#logos">Logo designs</a>
-      <a href="#posters">Poster designs</a>
-      <a href="#thumbnails">Thumbnails</a>
-    </div>
-
-    <div>
-      <h3>contacts ↗</h3>
+      <h2>Tell us what you need</h2>
+      <p>We’ll reply with a clear plan and price.</p>
       <a href="mailto:nofilhafeez1@gmail.com">nofilhafeez1@gmail.com</a>
     </div>
-  </footer>
+    <form id="form">
+      <label>Name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Project details<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn">Send message</button>
+      <p id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-  <!-- IMAGE LIGHTBOX -->
-  <dialog id="lightbox" class="lightbox">
-    <button id="close-lightbox" type="button" aria-label="Close image preview">✕</button>
-    <button class="lb-nav lb-prev" type="button" aria-label="Previous image">←</button>
-    <img id="lightbox-image" src="" alt="">
-    <button class="lb-nav lb-next" type="button" aria-label="Next image">→</button>
-    <p class="lb-caption">
-      <span id="lb-count"></span>
-      <span id="lb-title"></span>
-    </p>
-  </dialog>
+<footer class="wrap">FINER, web and design studio</footer>
 
-  <script src="js/main.js"></script>
+<dialog id="viewer">
+  <img alt="">
+  <div><button data-step="-1">Previous</button><button data-close>Close</button><button data-step="1">Next</button></div>
+</dialog>
+<script src="js/main.js"></script>
 </body>
 </html>
