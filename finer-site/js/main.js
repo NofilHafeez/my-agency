@@ -62,5 +62,5 @@ const watcher = new IntersectionObserver(entries => {
   });
 }, { rootMargin: "0px 0px -40px" });
 
-document.querySelectorAll("h2, .group, .services a, .steps li, .project, .gallery button, .contact form")
+document.querySelectorAll("h2, .group, .services a, .steps li, .project, .contact form")
   .forEach(el => { el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 3) * 0.1 + "s"); el.classList.add("reveal"); watcher.observe(el); });
